@@ -77,12 +77,8 @@ protected:
     void setLineWidth(GLfloat width);
     //! Draw a point using floating-point pixel coordinates.
     void drawPointF(GLfloat cx, GLfloat cy, GLubyte red, GLubyte green, GLubyte blue);
-    //! Draw a line segment between two points in pixel coordinates.
-    void drawLine(GLfloat x1, GLfloat y1, GLfloat x2, GLfloat y2, GLubyte red, GLubyte green, GLubyte blue);
     //! Draw a circle using floating-point center and radius.
     void drawCircleF(GLfloat cx, GLfloat cy, GLfloat radius, GLubyte red, GLubyte green, GLubyte blue);
-    //! Draw an ellipse rotated by angleRad (in screen coordinates) using floating-point parameters.
-    void drawEllipse(GLfloat cx, GLfloat cy, GLfloat rx, GLfloat ry, GLfloat angleRad, GLubyte red, GLubyte green, GLubyte blue);
     //! Set the singleton canvas instance.
     static void SetInstance(Canvas* instance);
 protected:

@@ -1,12 +1,25 @@
-@'
 .vs/
 Debug/
 Release/
 x64/
+Win32/
 *.user
 *.suo
+*.db
+*.opendb
+*.sdf
+*.VC.db
 *.obj
+*.tlog
+*.log
+*.idb
 *.pdb
 *.ilk
+*.ipdb
+*.iobj
+*.exp
+*.recipe
+*.lastbuildstate
 *.exe
-'@ | Set-Content .gitignore -Encoding ascii
+!glut32.dll
+!glut32.lib

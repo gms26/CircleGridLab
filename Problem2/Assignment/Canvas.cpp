@@ -66,17 +66,6 @@ void Canvas::drawPointF(GLfloat cx, GLfloat cy, GLubyte red, GLubyte green, GLub
     glEnd();
 }
 
-void Canvas::drawLine(GLfloat x1, GLfloat y1, GLfloat x2, GLfloat y2, GLubyte red, GLubyte green, GLubyte blue)
-{
-    y1 = static_cast<GLfloat>(_height) - y1;
-    y2 = static_cast<GLfloat>(_height) - y2;
-    glColor3ub(red, green, blue);
-    glBegin(GL_LINES);
-    glVertex2f(x1, y1);
-    glVertex2f(x2, y2);
-    glEnd();
-}
-
 void Canvas::drawCircleF(GLfloat cx, GLfloat cy, GLfloat radius, GLubyte red, GLubyte green, GLubyte blue)
 {
     static const int numSlices = 180;

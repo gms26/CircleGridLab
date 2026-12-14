@@ -5,41 +5,57 @@
 
 namespace
 {
-    bool solveLinear3x3(double a[3][4], double x[3])
+    // Solves a 3x3 system [A | B] in-place using Gauss-Jordan with partial pivoting.
+    bool gaussJordan3x3(double aug[3][6], int rhsCols, double minPivot)
     {
+        const int totalCols = 3 + rhsCols;
         for (int col = 0; col < 3; ++col) {
             int pivot = col;
-            double maxVal = std::fabs(a[col][col]);
+            double maxVal = std::fabs(aug[col][col]);
             for (int r = col + 1; r < 3; ++r) {
-                if (std::fabs(a[r][col]) > maxVal) {
-                    maxVal = std::fabs(a[r][col]);
+                if (std::fabs(aug[r][col]) > maxVal) {
+                    maxVal = std::fabs(aug[r][col]);
                     pivot = r;
                 }
             }
-            if (maxVal < 1e-14) {
+            if (maxVal < minPivot) {
                 return false;
             }
             if (pivot != col) {
-                for (int c = col; c < 4; ++c) {
-                    std::swap(a[col][c], a[pivot][c]);
+                for (int c = col; c < totalCols; ++c) {
+                    std::swap(aug[col][c], aug[pivot][c]);
                 }
             }
-            for (int r = col + 1; r < 3; ++r) {
-                const double factor = a[r][col] / a[col][col];
-                for (int c = col; c < 4; ++c) {
-                    a[r][c] -= factor * a[col][c];
+            const double diag = aug[col][col];
+            for (int c = col; c < totalCols; ++c) {
+                aug[col][c] /= diag;
+            }
+            for (int r = 0; r < 3; ++r) {
+                if (r == col) {
+                    continue;
+                }
+                const double factor = aug[r][col];
+                for (int c = col; c < totalCols; ++c) {
+                    aug[r][c] -= factor * aug[col][c];
                 }
             }
         }
-        for (int i = 2; i >= 0; --i) {
-            double sum = a[i][3];
-            for (int j = i + 1; j < 3; ++j) {
-                sum -= a[i][j] * x[j];
+        return true;
+    }
+
+    bool solveLinear3x3(double a[3][4], double x[3])
+    {
+        double aug[3][6] = {};
+        for (int i = 0; i < 3; ++i) {
+            for (int j = 0; j < 4; ++j) {
+                aug[i][j] = a[i][j];
             }
-            if (std::fabs(a[i][i]) < 1e-14) {
-                return false;
-            }
-            x[i] = sum / a[i][i];
+        }
+        if (!gaussJordan3x3(aug, 1, 1e-14)) {
+            return false;
+        }
+        for (int i = 0; i < 3; ++i) {
+            x[i] = aug[i][3];
         }
         return true;
     }
@@ -53,36 +69,8 @@ namespace
                 aug[i][j + 3] = (i == j) ? 1.0 : 0.0;
             }
         }
-        for (int col = 0; col < 3; ++col) {
-            int pivot = col;
-            double maxVal = std::fabs(aug[col][col]);
-            for (int r = col + 1; r < 3; ++r) {
-                if (std::fabs(aug[r][col]) > maxVal) {
-                    maxVal = std::fabs(aug[r][col]);
-                    pivot = r;
-                }
-            }
-            if (maxVal < 1e-12) {
-                return false;
-            }
-            if (pivot != col) {
-                for (int c = 0; c < 6; ++c) {
-                    std::swap(aug[col][c], aug[pivot][c]);
-                }
-            }
-            const double diag = aug[col][col];
-            for (int c = 0; c < 6; ++c) {
-                aug[col][c] /= diag;
-            }
-            for (int r = 0; r < 3; ++r) {
-                if (r == col) {
-                    continue;
-                }
-                const double factor = aug[r][col];
-                for (int c = 0; c < 6; ++c) {
-                    aug[r][c] -= factor * aug[col][c];
-                }
-            }
+        if (!gaussJordan3x3(aug, 3, 1e-12)) {
+            return false;
         }
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 3; ++j) {

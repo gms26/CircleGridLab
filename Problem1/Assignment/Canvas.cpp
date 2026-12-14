@@ -66,17 +66,6 @@ void Canvas::drawPointF(GLfloat cx, GLfloat cy, GLubyte red, GLubyte green, GLub
     glEnd();
 }
 
-void Canvas::drawLine(GLfloat x1, GLfloat y1, GLfloat x2, GLfloat y2, GLubyte red, GLubyte green, GLubyte blue)
-{
-    y1 = static_cast<GLfloat>(_height) - y1;
-    y2 = static_cast<GLfloat>(_height) - y2;
-    glColor3ub(red, green, blue);
-    glBegin(GL_LINES);
-    glVertex2f(x1, y1);
-    glVertex2f(x2, y2);
-    glEnd();
-}
-
 void Canvas::drawCircleF(GLfloat cx, GLfloat cy, GLfloat radius, GLubyte red, GLubyte green, GLubyte blue)
 {
     static const int numSlices = 180;
@@ -87,25 +76,6 @@ void Canvas::drawCircleF(GLfloat cx, GLfloat cy, GLfloat radius, GLubyte red, GL
     GLfloat angle = 0.0f;
     for (int i = 0; i < numSlices; ++i, angle += deltaAngle) {
         glVertex2f(cx + radius * std::cosf(angle), cy + radius * std::sinf(angle));
-    }
-    glEnd();
-}
-
-void Canvas::drawEllipse(GLfloat cx, GLfloat cy, GLfloat rx, GLfloat ry, GLfloat angleRad, GLubyte red, GLubyte green, GLubyte blue)
-{
-    static const int numSlices = 180;
-    static const GLfloat deltaAngle = 2.0f * std::atan2f(0.0f, -1.0f) / numSlices;
-    const GLfloat cosA = std::cosf(angleRad);
-    const GLfloat sinA = std::sinf(angleRad);
-    glColor3ub(red, green, blue);
-    glBegin(GL_LINE_LOOP);
-    GLfloat t = 0.0f;
-    for (int i = 0; i < numSlices; ++i, t += deltaAngle) {
-        const GLfloat lx = rx * std::cosf(t);
-        const GLfloat ly = ry * std::sinf(t);
-        const GLfloat sx = cx + lx * cosA - ly * sinA;
-        const GLfloat sy = cy + lx * sinA + ly * cosA;
-        glVertex2f(sx, static_cast<GLfloat>(_height) - sy);
     }
     glEnd();
 }

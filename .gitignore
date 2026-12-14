@@ -1,0 +1,12 @@
+@'
+.vs/
+Debug/
+Release/
+x64/
+*.user
+*.suo
+*.obj
+*.pdb
+*.ilk
+*.exe
+'@ | Set-Content .gitignore -Encoding ascii
